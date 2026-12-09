@@ -18,6 +18,19 @@
             --sidebar-width: 150px;
         }
 
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #12161c;
+                --card-bg: #1b212b;
+                --card-border: #2c3545;
+                --input-bg: #242c3a;
+                --text-main: #e6ecf2;
+                --text-muted: #9aa5b4;
+                --accent-primary: #4da3ff;
+                --accent-primary-hover: #338ae6;
+            }
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -34,7 +47,6 @@
             display: flex;
         }
 
-        /* BAL OLDALI SÁV (SIDEBAR) */
         .sidebar {
             width: var(--sidebar-width);
             background-color: var(--card-bg);
@@ -50,7 +62,6 @@
             z-index: 1000;
         }
 
-        /* Fent: Oldal címe */
         .sidebar-header {
             text-align: center;
             padding-bottom: 15px;
@@ -64,7 +75,6 @@
             letter-spacing: 1px;
         }
 
-        /* Középen: Linkek egymás alatt */
         .sidebar-menu {
             display: flex;
             flex-direction: column;
@@ -94,7 +104,6 @@
             border-color: var(--accent-primary);
         }
 
-        /* FŐ TARTALOM TERÜLETE */
         .container {
             max-width: 100%;
             margin: 0;
@@ -103,7 +112,6 @@
             width: calc(100% - var(--sidebar-width));
         }
 
-        /* Search Bar Stílusok */
         .search-bar {
             background-color: transparent;
             border: 0px solid var(--card-border);
@@ -125,7 +133,6 @@
             box-sizing: border-box;
         }
 
-        /* Főszerkezet */
         .profile-content {
             display: flex;
             flex-wrap: wrap;
@@ -140,7 +147,6 @@
             flex-shrink: 0;
         }
 
-        /* JOBB OLDALI OSZLOP */
         .right-column {
             flex: 1;
             min-width: 0;
@@ -151,7 +157,6 @@
             width: 100%;
         }
 
-        /* Kártyák */
         .card {
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -217,7 +222,6 @@
             color: var(--text-muted);
         }
 
-        /* MOBIL NÉZET ALKALMAZKODÁS */
         @media (max-width: 768px) {
             body {
                 flex-direction: column;
@@ -225,11 +229,48 @@
             }
 
             .sidebar {
-                position: relative;
+                position: static;
                 width: 100%;
+                height: auto;
+                bottom: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 8px 10px;
                 border-right: none;
                 border-bottom: 1px solid var(--card-border);
-                margin-bottom: 20px;
+                margin-bottom: 12px;
+            }
+
+            .sidebar-header {
+                padding-bottom: 4px;
+            }
+
+            .sidebar-header h2 {
+                font-size: 0.95rem;
+                letter-spacing: 0.5px;
+            }
+
+            .sidebar-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .sidebar-link {
+                display: inline-block;
+                padding: 5px 10px;
+                font-size: 0.8rem;
+                border-radius: 6px;
+            }
+
+            .sidebar-footer footer {
+                margin-top: 2px;
+                font-size: 0.7rem;
+                line-height: 1.3;
             }
 
             .container {
@@ -250,39 +291,27 @@
 </head>
 <body>
 
-    <!-- BAL OLDALI SÁV -->
     <aside class="sidebar">
-        <!-- Fent: Oldal neve -->
         <div class="sidebar-header">
             <h2>HOMEPAGE</h2>
         </div>
 
-        <!-- Középen: Linkek egymás alatt -->
         <nav class="sidebar-menu">
             <a href="index.html" class="sidebar-link">Tamás</a>
             <a href="index2.html" class="sidebar-link active">Sándor</a>
             <a href="https://e.pcloud.link/publink/show?code=kZ5BSV7ZsCiXKGzJlyLr35YMB9x3gH8dGtY7" class="sidebar-link">Családi</a>
         </nav>
 
-        <!-- Alsó kitöltő rész -->
-        <div>
-        <footer>
-        <p>© 2026 HOMEPAGE FROM <a href="https://tamszl90.github.io/tamsszle/">TAMSSZLE</a></p>
-        </footer>
+        <div class="sidebar-footer">
+            <footer>
+                <p>© 2026 HOMEPAGE FROM <a href="https://tamszl90.github.io/tamsszle/">TAMSSZLE</a></p>
+            </footer>
         </div>
     </aside>
 
-    <!-- FŐ TARTALOM KONTÉNER -->
     <div class="container">
-        
         <div class="profile-content">
-            
-            <!-- Bal oszlop: Keresés & Fiókok / Munka -->
             <div class="left-column">
-                
-                    <div class="card" style="margin-bottom: 20px;">
-                        <h2 style="font-size: 30px;">SÁNDOR</h2>
-                    </div>
                 
                 <div class="card" style="margin-bottom: 20px;">
                     <div class="card-title">
@@ -381,11 +410,8 @@
                         <a href="https://www.xn--paszinsz-dza.com" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=www.xn--paszinsz-dza.com&sz=32" alt="PászinSz" width="16" height="16"> Pasziánsz</a>
                     </div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
 </body>
