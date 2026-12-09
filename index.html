@@ -18,6 +18,19 @@
             --sidebar-width: 150px;
         }
 
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #12161c;
+                --card-bg: #1b212b;
+                --card-border: #2c3545;
+                --input-bg: #242c3a;
+                --text-main: #e6ecf2;
+                --text-muted: #9aa5b4;
+                --accent-primary: #4da3ff;
+                --accent-primary-hover: #338ae6;
+            }
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -34,7 +47,6 @@
             display: flex;
         }
 
-        /* BAL OLDALI SÁV (SIDEBAR) */
         .sidebar {
             width: var(--sidebar-width);
             background-color: var(--card-bg);
@@ -50,7 +62,6 @@
             z-index: 1000;
         }
 
-        /* Fent: Oldal címe */
         .sidebar-header {
             text-align: center;
             padding-bottom: 15px;
@@ -64,7 +75,6 @@
             letter-spacing: 1px;
         }
 
-        /* Középen: Linkek egymás alatt */
         .sidebar-menu {
             display: flex;
             flex-direction: column;
@@ -94,7 +104,6 @@
             border-color: var(--accent-primary);
         }
 
-        /* FŐ TARTALOM TERÜLETE */
         .container {
             max-width: 100%;
             margin: 0;
@@ -103,7 +112,6 @@
             width: calc(100% - var(--sidebar-width));
         }
 
-        /* Search Bar Stílusok */
         .search-bar {
             background-color: transparent;
             border: 0px solid var(--card-border);
@@ -125,7 +133,6 @@
             box-sizing: border-box;
         }
 
-        /* Főszerkezet */
         .profile-content {
             display: flex;
             flex-wrap: wrap;
@@ -140,7 +147,6 @@
             flex-shrink: 0;
         }
 
-        /* JOBB OLDALI OSZLOP */
         .right-column {
             flex: 1;
             min-width: 0;
@@ -151,7 +157,6 @@
             width: 100%;
         }
 
-        /* Kártyák */
         .card {
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -217,7 +222,6 @@
             color: var(--text-muted);
         }
 
-        /* MOBIL NÉZET ALKALMAZKODÁS */
         @media (max-width: 768px) {
             body {
                 flex-direction: column;
@@ -250,40 +254,31 @@
 </head>
 <body>
 
-    <!-- BAL OLDALI SÁV -->
     <aside class="sidebar">
-        <!-- Fent: Oldal neve -->
         <div class="sidebar-header">
             <h2>HOMEPAGE</h2>
         </div>
 
-        <!-- Középen: Linkek egymás alatt -->
         <nav class="sidebar-menu">
             <a href="index.html" class="sidebar-link active">Tamás</a>
             <a href="index2.html" class="sidebar-link">Sándor</a>
             <a href="https://e.pcloud.link/publink/show?code=kZ5BSV7ZsCiXKGzJlyLr35YMB9x3gH8dGtY7" class="sidebar-link">Családi</a>
         </nav>
 
-        <!-- Alsó kitöltő rész -->
         <div>
-        <footer>
-        <p>© 2026 HOMEPAGE FROM <a href="https://tamszl90.github.io/tamsszle/">TAMSSZLE</a></p>
-        </footer>
+            <footer>
+                <p>© 2026 HOMEPAGE FROM <a href="https://tamszl90.github.io/tamsszle/">TAMSSZLE</a></p>
+            </footer>
         </div>
     </aside>
 
-    <!-- FŐ TARTALOM KONTÉNER -->
     <div class="container">
-        
         <div class="profile-content">
-            
-            <!-- Bal oszlop: Keresés & Fiókok / Munka -->
             <div class="left-column">
-                
-                    <div class="card" style="margin-bottom: 20px;">
-                        <h2 style="font-size: 30px;">TAMÁS</h2>
-                    </div>
-                
+                <div class="card" style="margin-bottom: 20px;">
+                    <h2 style="font-size: 30px;">TAMÁS</h2>
+                </div>
+
                 <div class="card" style="margin-bottom: 20px;">
                     <div class="card-title">
                         <span>🔍 Keresés</span>
@@ -345,16 +340,13 @@
                         <a href="https://outlook.office.com.mcas.ms/mail" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=outlook.office.com&sz=32" alt="Outlook" width="16" height="16"> Mail</a>
                         <a href="https://performancemanager.successfactors.eu/sf/start" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=successfactors.com&sz=32" alt="SuccessFactors" width="16" height="16"> SuccessFactors</a>
                         <a href="https://gedeon.lightning.force.com/lightning/n/TMS_Dashboards" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=salesforce.com&sz=32" alt="Salesforce" width="16" height="16"> TMS Dashboards</a>
-                        <a href="https://password.rgk.corp" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=gedeonrichter.com&sz=32" alt="Ringó" width="16" height="16">  rgk\szlezakt</a>
-                        <a href="http://10.172.159.10/PET" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=gedeonrichter.com&sz=32" alt="Ringó" width="16" height="16">  Octavic</a>
+                        <a href="https://password.rgk.corp" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=gedeonrichter.com&sz=32" alt="Ringó" width="16" height="16"> rgk\szlezakt</a>
+                        <a href="http://10.172.159.10/PET" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=gedeonrichter.com&sz=32" alt="Ringó" width="16" height="16"> Octavic</a>
                     </div>
                 </div>
-                
             </div>
 
-            <!-- Jobb oszlop: Link gyűjtemények -->
             <div class="right-column">
-
                 <div class="card">
                     <div class="post-title">
                         <span>🧩 Google</span>
@@ -447,7 +439,8 @@
                         <a href="https://ugyfelportal.nav.gov.hu" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=ugyfelportal.nav.gov.hu&sz=32" alt="Ügyfélportál" width="16" height="16"> NAV</a>
                     </div>
                 </div>
-                    <div class="card">
+
+                <div class="card">
                     <div class="post-title">
                         <span>🕹️ Játék</span>
                     </div>
@@ -455,11 +448,8 @@
                         <a href="https://universe.flyff.com/play" target="_blank" class="social-chip"><img src="https://www.google.com/s2/favicons?domain=universe.flyff.com&sz=32" alt="Flyff Universe" width="16" height="16"> Flyff Universe</a>
                     </div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
 </body>
